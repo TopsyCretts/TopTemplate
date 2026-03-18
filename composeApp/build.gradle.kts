@@ -1,0 +1,67 @@
+import org.gradle.kotlin.dsl.withType
+
+plugins {
+    alias(libs.plugins.kotlinMultiplatform)
+    alias(libs.plugins.composeMultiplatform)
+    alias(libs.plugins.composeCompiler)
+    alias(libs.plugins.androidKmpLibrary)
+    alias(libs.plugins.kotlinxSerialization)
+    alias(libs.plugins.koin.compiler)
+}
+
+kotlin {
+
+    android {
+        namespace = "com.top.template.composeapp"
+        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        minSdk = libs.versions.android.minSdk.get().toInt()
+        experimentalProperties["android.experimental.kmp.enableAndroidResources"] = true
+    }
+
+    listOf(
+        iosArm64(),
+        iosSimulatorArm64()
+    ).forEach { iosTarget ->
+        iosTarget.binaries.framework {
+            baseName = "ComposeApp"
+            isStatic = true
+            export(libs.bundles.decompose)
+
+            export(libs.bundles.mvikotlin)
+            export(libs.bundles.essenty)
+        }
+    }
+
+    sourceSets {
+        androidMain.dependencies {
+
+        }
+        commonMain.dependencies {
+            implementation(libs.compose.runtime)
+            implementation(libs.compose.foundation)
+            implementation(libs.compose.components.resources)
+            implementation(libs.compose.material3)
+            implementation(libs.compose.ui)
+
+            implementation(libs.androidx.lifecycle.runtimeCompose)
+            implementation(libs.androidx.compose.navigationevent)
+
+            //KotlinX
+            implementation(libs.kotlinx.serialization.json)
+
+            implementation(libs.bundles.ktor.common)
+            implementation(libs.bundles.koin)
+            api(libs.bundles.decompose)
+            api(libs.bundles.mvikotlin)
+            api(libs.bundles.essenty)
+        }
+        iosMain.dependencies {
+
+        }
+
+        commonTest.dependencies {
+            implementation(libs.kotlin.test)
+        }
+    }
+}
+
