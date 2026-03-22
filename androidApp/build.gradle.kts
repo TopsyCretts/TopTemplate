@@ -1,6 +1,9 @@
+import dev.detekt.gradle.Detekt
+
 plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.composeCompiler)
+    alias(libs.plugins.detekt)
 }
 
 android {
@@ -58,6 +61,25 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     testImplementation(libs.junit)
+    testImplementation(libs.androidx.test.core)
+    testImplementation(libs.androidx.test.runner)
+    testImplementation(libs.androidx.testExt.junit)
     androidTestImplementation(libs.runner)
     androidTestImplementation(libs.espresso.core)
+}
+
+detekt {
+    ignoreFailures = true
+
+    config.setFrom(files("$rootDir/config/detekt/detekt.yml"))
+
+}
+
+tasks.withType<Detekt>().configureEach {
+    reports {
+        checkstyle.required.set(true)
+        html.required.set(false)
+        sarif.required.set(false)
+        markdown.required.set(true)
+    }
 }

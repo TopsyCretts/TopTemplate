@@ -1,4 +1,4 @@
-import org.gradle.kotlin.dsl.withType
+import dev.detekt.gradle.Detekt
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
@@ -7,6 +7,7 @@ plugins {
     alias(libs.plugins.androidKmpLibrary)
     alias(libs.plugins.kotlinxSerialization)
     alias(libs.plugins.koin.compiler)
+    alias(libs.plugins.detekt)
 }
 
 kotlin {
@@ -29,6 +30,7 @@ kotlin {
 
             export(libs.bundles.mvikotlin)
             export(libs.bundles.essenty)
+            export(libs.bundles.koin)
         }
     }
 
@@ -50,10 +52,13 @@ kotlin {
             implementation(libs.kotlinx.serialization.json)
 
             implementation(libs.bundles.ktor.common)
-            implementation(libs.bundles.koin)
+            api(libs.bundles.koin)
             api(libs.bundles.decompose)
             api(libs.bundles.mvikotlin)
             api(libs.bundles.essenty)
+
+            api(projects.modules.core)
+            implementation(projects.modules.main)
         }
         iosMain.dependencies {
 
@@ -65,3 +70,18 @@ kotlin {
     }
 }
 
+detekt {
+    ignoreFailures = true
+
+    config.setFrom(files("$rootDir/config/detekt/detekt.yml"))
+
+}
+
+tasks.withType<Detekt>().configureEach {
+    reports {
+        checkstyle.required.set(true)
+        html.required.set(false)
+        sarif.required.set(false)
+        markdown.required.set(true)
+    }
+}

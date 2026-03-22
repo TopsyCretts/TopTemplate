@@ -4,22 +4,22 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.tooling.preview.Preview
+import com.arkivanov.decompose.defaultComponentContext
+import org.koin.android.ext.android.getKoin
+import org.koin.core.parameter.parametersOf
+import org.top.template.root.RootComponent
+import org.top.template.root.RootContent
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
-        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
 
+        val rootComponent = getKoin()
+            .get<RootComponent> { parametersOf(defaultComponentContext()) }
+
+        enableEdgeToEdge()
         setContent {
-            App()
+            RootContent(rootComponent)
         }
     }
-}
-
-@Preview
-@Composable
-fun AppAndroidPreview() {
-    App()
 }

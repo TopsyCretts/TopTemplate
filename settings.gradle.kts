@@ -1,3 +1,5 @@
+@file:Suppress("UnstableApiUsage")
+
 rootProject.name = "TopTemplate"
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
@@ -30,3 +32,5 @@ dependencyResolutionManagement {
 
 include(":composeApp")
 include(":androidApp")
+include(":modules:core")
+include(":modules:main")
