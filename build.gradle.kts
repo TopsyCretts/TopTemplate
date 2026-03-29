@@ -15,6 +15,7 @@ plugins {
     alias(libs.plugins.android.library) apply false
     alias(libs.plugins.android.lint) apply false
     alias(libs.plugins.detekt)
+    id("org.top.package-rename")
 }
 
 val excludeTasks = listOf(
@@ -44,4 +45,8 @@ tasks.register<ReportMergeTask>("reportAll") {
             task.reports.markdown.outputLocation
         }
     })
+}
+
+packageRename {
+    newPackage = "org.top.template"
 }

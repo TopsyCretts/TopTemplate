@@ -13,7 +13,7 @@ plugins {
 kotlin {
 
     android {
-        namespace = "org.top.main"
+        namespace = "org.top.template.main"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
         experimentalProperties["android.experimental.kmp.enableAndroidResources"] = true

@@ -7,8 +7,8 @@ import androidx.activity.enableEdgeToEdge
 import com.arkivanov.decompose.defaultComponentContext
 import org.koin.android.ext.android.getKoin
 import org.koin.core.parameter.parametersOf
-import org.top.template.root.RootComponent
-import org.top.template.root.RootContent
+import org.top.template.composeapp.root.RootComponent
+import org.top.template.composeapp.root.RootContent
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

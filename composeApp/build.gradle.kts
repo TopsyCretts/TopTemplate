@@ -13,7 +13,7 @@ plugins {
 kotlin {
 
     android {
-        namespace = "com.top.template.composeapp"
+        namespace = "org.top.template.composeapp"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
         experimentalProperties["android.experimental.kmp.enableAndroidResources"] = true
@@ -27,7 +27,6 @@ kotlin {
             baseName = "ComposeApp"
             isStatic = true
             export(libs.bundles.decompose)
-
             export(libs.bundles.mvikotlin)
             export(libs.bundles.essenty)
             export(libs.bundles.koin)

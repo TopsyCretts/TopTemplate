@@ -3,7 +3,7 @@ package org.top.template
 import android.app.Application
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.context.startKoin
-import org.top.template.di.appModule
+import org.top.template.composeapp.di.appModule
 
 class MyApplication : Application() {
     override fun onCreate() {
