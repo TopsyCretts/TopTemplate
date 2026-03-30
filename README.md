@@ -1,35 +1,73 @@
-This is a Kotlin Multiplatform project targeting Android, iOS.
+# TopTemplate - Kotlin Multiplatform Project
 
-* [/composeApp](./composeApp/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./composeApp/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./composeApp/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./composeApp/src/jvmMain/kotlin)
-    folder is the appropriate location.
+This project is a high-quality Kotlin Multiplatform (KMP) template for Android and iOS, following modern architectural patterns.
 
-* [/iosApp](./iosApp/iosApp) contains iOS applications. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
+## 🏗 Project Structure
 
-### Build and Run Android Application
+The project is organized into several modules to ensure clear separation of concerns:
+- **`androidApp`**: The Android entry point and configuration.
+- **`iosApp`**: The Swift-based iOS entry point and configuration.
+- **`composeApp`**: KMP&CMP entry point. Contains the shared Compose Multiplatform UI and Logic.
+- **`modules/`**: Contains rest modules.
+    - **`core`**: Base classes, utilities, and core logic shared across modules.
+    - **`main`**: The main feature module, including presentation and domain logic.
+- **`buildSrc`**: Contains custom rename package Gradle plugin.
 
-To build and run the development version of the Android app, use the run configuration from the run widget
-in your IDE’s toolbar or build it directly from the terminal:
-- on macOS/Linux
-  ```shell
-  ./gradlew :composeApp:assembleDebug
-  ```
-- on Windows
-  ```shell
-  .\gradlew.bat :composeApp:assembleDebug
-  ```
+## 🛠 Tech Stack
 
-### Build and Run iOS Application
+- **Kotlin Multiplatform**: Shared logic between Android and iOS.
+- **Compose Multiplatform**: Shared UI framework.
+- **Decompose**: Used for navigation and component lifecycle management.
+- **MVIKotlin**: Predictable state management following the MVI pattern.
+- **Koin**: Dependency injection.
+- **Coroutines & Flow**: Asynchronous programming and reactive data streams.
 
-To build and run the development version of the iOS app, use the run configuration from the run widget
-in your IDE’s toolbar or open the [/iosApp](./iosApp) directory in Xcode and run it from there.
+## 🚀 Key Features
 
----
+### Gradle Package Rename Plugin
+The project includes a custom Gradle plugin to easily rename packages across all modules. This is particularly useful when starting a new project from this template.
 
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+**Usage:**
+1. Configure the new package name in your root `build.gradle.kts` (if not already configured):
+   ```kotlin
+   packageRename {
+       newPackage = "com.your.new.package"
+   }
+   ```
+2. Run the rename task from the terminal:
+   ```shell
+   ./gradlew renameAllPackages
+   ```
+This will automatically update the package declarations and directory structures in all subprojects.
+
+### Dependency Injection (Koin)
+DI is initialized platform-specifically to handle platform-specific dependencies:
+- **Android**: Initialized in `MyApplication` (or equivalent).
+- **iOS**: Initialized via `initKoin` in `composeApp/src/iosMain/init`.
+
+The `appModule` in `composeApp` serves as the central point for dependency declarations, including feature modules like `mainModule`.
+
+### Navigation (Decompose)
+The navigation is handled by **Decompose**. The `RootComponent` manages the navigation stack and provides component contexts to child components. This ensures that the state and lifecycle are handled correctly across configuration changes (on Android) and platform transitions.
+
+### State Management (MVIKotlin)
+We use **MVIKotlin** to manage UI state. Each component typically has a `Store` that handles:
+- **Intent**: Actions from the user.
+- **State**: The current UI state.
+- **Label**: One-time events (like navigation or showing a toast).
+
+The `StoreFactory` (using `DefaultStoreFactory`) is provided via Koin.
+
+## 📱 Getting Started
+
+### Android
+1. Open the project in Android Studio.
+2. Select the `androidApp` run configuration.
+3. Click "Run".
+
+### iOS
+1. Open `iosApp/iosApp.xcworkspace` in Xcode (after running `./gradlew :composeApp:embedAndSignAppleFrameworkForXcode`).
+2. Select your target device/simulator.
+3. Click "Run".
+
+Alternatively, you can run directly from Android Studio if you have the Kotlin Multiplatform plugin installed.
