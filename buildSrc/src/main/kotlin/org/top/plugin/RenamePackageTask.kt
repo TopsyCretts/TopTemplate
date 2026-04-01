@@ -134,12 +134,28 @@ abstract class RenamePackageTask : DefaultTask() {
         logger.lifecycle("RenameTo: $oldPackage -> $newDir")
         oldPackage.copyRecursively(newDir, true)
         logger.lifecycle("Cleaning empty dirs...")
-        cleanOldDirs(baseDir, oldPath)
+        val oldBase = resolveOldDirBaseChange(oldPackage.absolutePath, newDir.absolutePath)
+        cleanOldDirs(oldBase, oldPackage)
     }
 
-    private fun cleanOldDirs(baseDir: File, relativePath: String) {
-        var current = baseDir.resolve(relativePath)
-        while (current != baseDir) {
+    private fun resolveOldDirBaseChange(oldPackage: String, newPackage: String): File {
+        val oldPackageParts = oldPackage.split("/")
+        val newPackageParts = newPackage.split("/")
+        var changedIndex = oldPackageParts.size -1
+        for (i in oldPackageParts.size-1 downTo 0) {
+            if (oldPackageParts[i] != newPackageParts[i]) {
+                changedIndex = i
+                break
+            }
+        }
+        val base = oldPackageParts.subList(0, changedIndex).joinToString("/")
+        logger.lifecycle("Old base: $base")
+        return File(base)
+    }
+
+    private fun cleanOldDirs(base: File, oldPackage: File) {
+        var current = oldPackage
+        while (current != base) {
             if (!current.exists()) {
                 current = current.parentFile
                 continue
@@ -154,7 +170,7 @@ abstract class RenamePackageTask : DefaultTask() {
                 logger.lifecycle("Deleted empty directory: $current")
                 current = current.parentFile
             } else {
-                logger.warn("Could not delete dir: $current")
+                logger.lifecycle("Could not delete dir: $current")
                 break
             }
         }
